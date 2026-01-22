@@ -120,6 +120,8 @@ def _perf_flash(*, batch_size, k_heads, n_groups, seq_len, d_head, causal, devic
     k = torch.randn((batch_size, seq_len, k_heads, d_head), dtype=dtype, device=device, requires_grad=True)
     v = torch.randn((batch_size, seq_len, k_heads, d_head), dtype=dtype, device=device, requires_grad=True)
     from flash_attn import flash_attn_func
+import utils.transport
+import utils.session
     return lambda: flash_attn_func(q, k, v, causal=causal)
 
 
